@@ -1,0 +1,70 @@
+[package]
+name = "teto"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "The tracker: anime detection (Jellyfin), ODB/relations recognition, the list services. Driven by state::Teto."
+
+[lib]
+name = "teto_core"
+path = "src/lib.rs"
+
+[features]
+# For the tests of the crates that use this one: the sealed vault opens with a fixed key, since no
+# keychain is there to give one. Only ever a dev-dependency's feature.
+test-support = []
+
+[dependencies]
+base64.workspace = true
+chacha20poly1305.workspace = true
+flate2.workspace = true
+getrandom.workspace = true
+if-addrs.workspace = true
+jiff = { workspace = true, features = ["serde"] }
+log.workspace = true
+quick-xml.workspace = true
+regex.workspace = true
+rusqlite.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+snow.workspace = true
+socket2.workspace = true
+tokio.workspace = true
+ui.workspace = true
+zeroize.workspace = true
+ruzstd = "0.9"
+
+# Browser and player windows, the address bar (UI Automation) and media sessions.
+[target.'cfg(windows)'.dependencies]
+# TLS by Schannel, so nothing has to be installed.
+ureq = { version = "=3.6.0", default-features = false, features = ["native-tls"] }
+windows.workspace = true
+# The process behind a pipe or a port. `tokio` and `if-addrs` bring these features already.
+windows-sys = { workspace = true, features = [
+    "Win32_NetworkManagement_IpHelper",
+    "Win32_NetworkManagement_Ndis",
+    "Win32_Networking_WinSock",
+    "Win32_System_Pipes",
+    "Win32_System_Threading",
+] }
+
+# TLS by rustls with ring, checked against the system's certificates, as Teto does. The other
+# choice, native-tls, would ask for OpenSSL's development files.
+[target.'cfg(not(windows))'.dependencies]
+rustls.workspace = true
+ureq = { version = "=3.6.0", default-features = false, features = [
+    "platform-verifier",
+    "rustls-no-provider",
+] }
+
+# Media players (MPRIS) and X11 window titles.
+[target.'cfg(any(target_os = "linux", target_os = "freebsd"))'.dependencies]
+x11rb.workspace = true
+zbus.workspace = true
+
+[build-dependencies]
+embed.workspace = true
+
+[lints]
+workspace = true

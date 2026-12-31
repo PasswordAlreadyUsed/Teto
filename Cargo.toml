@@ -1,0 +1,215 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/embed",
+    "crates/i18n",
+    "crates/icons",
+    "crates/input",
+    "crates/router",
+    "crates/app",
+    "crates/state",
+    "crates/teto",
+    "crates/ui",
+    "crates/views",
+]
+exclude = ["vendor"]
+
+[workspace.package]
+version = "1.0.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+repository = "https://github.com/PasswordAlreadyUsed/Teto"
+
+[workspace.dependencies]
+embed = { path = "crates/embed" }
+i18n = { path = "crates/i18n" }
+icons = { path = "crates/icons" }
+input = { path = "crates/input" }
+router = { path = "crates/router" }
+state = { path = "crates/state" }
+teto = { path = "crates/teto" }
+ui = { path = "crates/ui" }
+views = { path = "crates/views" }
+
+anyhow = "1.0"
+base64 = "0.23"
+discord-rich-presence = "1.1"
+dirs = "7"
+env_logger = "0.11"
+fast_image_resize = { version = "6.2", default-features = false, features = ["image"] }
+flate2 = "1.1"
+fluent-bundle = "0.16"
+futures = "0.3"
+getrandom = "0.4"
+gpui = { git = "https://github.com/sonorahq/gpui", rev = "db57a0a9606b454484316940813be1b80ab10b35" }
+gpui_platform = { git = "https://github.com/sonorahq/gpui", rev = "db57a0a9606b454484316940813be1b80ab10b35", features = [
+    "font-kit",
+    "wayland",
+    "x11",
+] }
+if-addrs = "0.16"
+image = { version = "0.25", default-features = false, features = [
+    "jpeg",
+    "png",
+    "webp",
+] }
+jiff = { version = "1.0", default-features = false, features = [
+    "std",
+    "tz-system",
+    "tzdb-bundle-platform",
+    "tzdb-zoneinfo",
+] }
+libc = "0.2"
+log = "0.4"
+block2 = "0.6"
+# Seals the anime accounts' secrets on the systems without DPAPI; `snow` brings it already.
+chacha20poly1305 = { version = "0.11", default-features = false, features = ["alloc"] }
+objc2 = "0.6"
+objc2-app-kit = { version = "0.3", default-features = false, features = [
+    "std",
+    "NSAccessibility",
+    "NSApplication",
+    "NSMenu",
+    "NSMenuItem",
+    "NSResponder",
+    "NSRunningApplication",
+    "NSStatusItem",
+    "NSWorkspace",
+] }
+objc2-foundation = { version = "0.3", default-features = false, features = [
+    "std",
+] }
+open = "5.4"
+raw-window-handle = "0.6"
+regex = "1"
+rustls = { version = "0.23", default-features = false, features = [
+    "ring",
+    "std",
+    "tls12",
+] }
+rusqlite = { version = "0.44", features = ["bundled"] }
+quick-xml = "0.41"
+serde = { version = "1.0", features = ["derive", "rc"] }
+serde_json = { version = "1.0", features = ["raw_value"] }
+# The proof of a browser sign-in (PKCE).
+sha2 = "0.11"
+# The Noise protocol, for the sessions people watch together in. Only the one suite in use.
+snow = { version = "0.10.3", default-features = false, features = [
+    "std",
+    "use-blake2",
+    "use-chacha20poly1305",
+    "use-curve25519",
+    "use-getrandom",
+] }
+socket2 = "0.6"
+sys-locale = "0.3"
+tempfile = "3.27"
+tray-icon = { version = "0.28", default-features = false }
+tokio = { version = "1.54", features = [
+    "rt-multi-thread",
+    "net",
+    "fs",
+    "io-util",
+    "macros",
+    "process",
+    "sync",
+    "time",
+] }
+toml_edit = "0.25"
+unic-langid = { version = "0.9", features = ["macros"] }
+unicode-bidi = "0.3"
+unicode-segmentation = "1.13"
+windows = { version = "0.62", default-features = false, features = [
+    "std",
+    "Media_Control",
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_Media_Audio",
+    "Win32_Media_Audio_Endpoints",
+    "Win32_NetworkManagement_WindowsFirewall",
+    "Win32_System_Com",
+    "Win32_System_Ole",
+    "Win32_System_Registry",
+    "Win32_System_Threading",
+    "Win32_System_Variant",
+    "Win32_UI_Accessibility",
+    "Win32_UI_WindowsAndMessaging",
+] }
+windows-sys = { version = "0.61", features = [
+    "Win32_Graphics_Dwm",
+    "Win32_Graphics_Gdi",
+    "Win32_System_Power",
+    "Win32_System_Registry",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+ksni = { version = "0.3", default-features = false, features = [
+    "async-io",
+    "blocking",
+] }
+winresource = "0.1"
+x11rb = "0.13"
+# zbus 6 dropped its workarounds for xdg-dbus-proxy older than 0.1.6, which Ubuntu 24.04 and Linux
+# Mint 22 still ship, so every Flatpak bus connection fails its handshake there. Stay on zbus 5
+# until those releases carry a newer proxy.
+zbus = { version = "5", default-features = false, features = ["async-io", "blocking-api"] }
+zeroize = "1"
+ashpd = { version = "0.13", default-features = false, features = [
+    "async-io",
+    "background",
+    "inhibit",
+    "settings",
+] }
+
+[workspace.lints.clippy]
+redundant_clone = "warn"
+needless_collect = "warn"
+dbg_macro = "warn"
+empty_drop = "warn"
+cloned_instead_of_copied = "warn"
+flat_map_option = "warn"
+inefficient_to_string = "warn"
+set_contains_or_insert = "warn"
+branches_sharing_code = "warn"
+collection_is_never_read = "warn"
+large_stack_frames = "warn"
+or_fun_call = "warn"
+large_types_passed_by_value = "warn"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "debuginfo"
+
+[profile.dev]
+split-debuginfo = "unpacked"
+# File and line numbers for backtraces and profilers, without the types and variables a debugger
+# shows. Full debug info made compiling the workspace crates take 30% more CPU time.
+debug = "line-tables-only"
+
+[profile.dev.package.ui]
+debug = false
+opt-level = 2
+
+[profile.dev.package.views]
+debug = false
+opt-level = 2
+
+# The recognizer goes through the whole anime database, and the state redraws at every poll:
+# unoptimized, one recognition took up to five seconds.
+[profile.dev.package.teto]
+opt-level = 2
+
+[profile.dev.package.state]
+opt-level = 2
+
+# With them, the shaders are compiled with debug information, which names the folder of their
+# source and so the user of the computer.
+[profile.dev.package.gpui_renderer_d3d11]
+debug-assertions = false
+debug = false
+opt-level = 2
+
+[profile.dev.package."*"]
+debug = false
+opt-level = 2

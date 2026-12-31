@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Teto
+GenericName=Anime Tracker
+GenericName[fr]=Suivi d'animes
+Comment=Tracks the anime you watch
+Comment[fr]=Suit les animes que vous regardez
+Icon=teto
+Exec=teto
+Terminal=false
+Categories=AudioVideo;Video;
+Keywords=anime;tracker;jellyfin;myanimelist;anilist;
+StartupWMClass=teto
+StartupNotify=true

@@ -1,0 +1,8 @@
+Every icon pack keeps its own licence beside its files:
+
+  common/   Teto window controls and Simple Icons brand marks (CC0 1.0, see
+            common/LICENSE)
+  lucide/   Lucide (ISC)
+  iconoir/  Iconoir (MIT)
+  remix/    Remix Icon 4.8.0 (Apache 2.0)
+  solar/    Solar Icon Set, Linear style (CC BY 4.0, attribution required)

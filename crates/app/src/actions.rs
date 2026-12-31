@@ -1,0 +1,194 @@
+use gpui::{App, Context, Global, Menu, MenuItem, OsAction};
+use i18n::t;
+use input::{
+    CloseWindow, DecreaseFontSize, EpisodeNext, EpisodePrevious, Hide, HideOthers,
+    IncreaseFontSize, MinimizeWindow, OpenSettings, Quit, Refresh, ResetFontSize, ShowAll,
+    TogglePlayback, ZoomWindow,
+};
+use state::{AppSettings, Hub, Way};
+use ui::{ActiveTheme as _, Copy, Cut, Look, Paste, SelectAll, Theme};
+
+/// How far one font size shortcut moves the size, the same step as the buttons in Settings.
+const FONT_STEP: f32 = 1.;
+
+/// Present while a tray click closes the window, so the app stays in the tray even with close to
+/// tray turned off.
+#[cfg_attr(not(target_os = "linux"), allow(dead_code))]
+struct HidingToTray;
+
+impl Global for HidingToTray {}
+
+/// Closes the window into the tray. The app keeps running whatever the close to tray setting says,
+/// since the tray it was hidden from brings it back.
+#[cfg(target_os = "linux")]
+pub fn hide_to_tray(cx: &mut App) {
+    let Some(window) = cx.windows().first().copied() else {
+        return;
+    };
+    cx.set_global(HidingToTray);
+    window
+        .update(cx, |_, window, _| window.remove_window())
+        .ok();
+}
+
+/// Registers what the keys and the menus do. `lingers` tells whether a tray can bring the app back
+/// once its window is closed.
+pub fn register(lingers: bool, cx: &mut App) {
+    bind_keys(cx);
+
+    cx.on_action(|_: &Quit, cx: &mut App| cx.quit());
+    cx.on_action(|_: &Hide, cx: &mut App| cx.hide());
+    cx.on_action(|_: &HideOthers, cx: &mut App| cx.hide_other_apps());
+    cx.on_action(|_: &ShowAll, cx: &mut App| cx.unhide_other_apps());
+
+    cx.on_window_closed(move |cx, _| {
+        if !cx.windows().is_empty() {
+            return;
+        }
+        let hiding = cx.has_global::<HidingToTray>();
+        if hiding {
+            cx.remove_global::<HidingToTray>();
+        }
+        let settings = Hub::global(cx).settings.read(cx);
+        // Without its icon there would be no way back to the app but starting it again.
+        let kept = settings.close_to_tray() && settings.tray_icon();
+        match lingers && (hiding || kept) {
+            // Nothing draws a poster in the tray, so their pixels go until a window opens again.
+            true => ui::clear_artwork_cache(cx),
+            false => cx.quit(),
+        }
+    })
+    .detach();
+
+    // Root handles Refresh whenever a window is open; this runs only without one (the macOS menu).
+    cx.on_action(|_: &Refresh, cx: &mut App| {
+        let watchlist = Hub::global(cx).watchlist.clone();
+        watchlist.update(cx, |watchlist, cx| watchlist.reload(cx));
+    });
+
+    // There is nothing to play here but what a session watches.
+    cx.on_action(|_: &TogglePlayback, cx: &mut App| {
+        let together = Hub::global(cx).together.clone();
+        together.update(cx, |together, cx| together.toggle_pause(cx));
+    });
+    cx.on_action(|_: &EpisodePrevious, cx: &mut App| skip_episode(cx, Way::Previous));
+    cx.on_action(|_: &EpisodeNext, cx: &mut App| skip_episode(cx, Way::Next));
+
+    cx.on_action(|_: &IncreaseFontSize, cx: &mut App| {
+        change_font_size(cx, |settings, cx| {
+            settings.set_font_size(settings.font_size() + FONT_STEP, cx)
+        });
+    });
+
+    cx.on_action(|_: &DecreaseFontSize, cx: &mut App| {
+        change_font_size(cx, |settings, cx| {
+            settings.set_font_size(settings.font_size() - FONT_STEP, cx)
+        });
+    });
+
+    cx.on_action(|_: &ResetFontSize, cx: &mut App| {
+        change_font_size(cx, |settings, cx| settings.reset_font_size(cx));
+    });
+
+    cx.set_menus(menus());
+}
+
+/// Binds every key, with the shortcuts the user chose in settings, and binds them again whenever
+/// those choices change, from settings or from a hand edit of `settings.toml`. The observer
+/// clears every binding first, so it rebuilds the fixed ones too.
+fn bind_keys(cx: &mut App) {
+    let settings = Hub::global(cx).settings.clone();
+    let mut bound = settings.read(cx).keybinds().clone();
+    cx.bind_keys(input::bindings(&bound, cx));
+    cx.observe(&settings, move |settings, cx| {
+        let chosen = settings.read(cx).keybinds();
+        if *chosen == bound {
+            return;
+        }
+        bound = chosen.clone();
+        cx.clear_key_bindings();
+        cx.bind_keys(input::bindings(&bound, cx));
+        // the macOS menu bar reads its key equivalents when the menus are set
+        cx.set_menus(menus());
+    })
+    .detach();
+}
+
+/// The menu bar. Only macOS draws one, so only macOS gets the Edit and Window menus and the
+/// application-menu items Cocoa users expect; the other platforms keep the one Teto menu.
+fn menus() -> Vec<Menu> {
+    let app = match cfg!(target_os = "macos") {
+        true => vec![
+            MenuItem::action(t!("app-settings"), OpenSettings),
+            MenuItem::separator(),
+            MenuItem::action(t!("app-refresh"), Refresh),
+            MenuItem::separator(),
+            MenuItem::action(t!("app-hide"), Hide),
+            MenuItem::action(t!("app-hide-others"), HideOthers),
+            MenuItem::action(t!("app-show-all"), ShowAll),
+            MenuItem::separator(),
+            MenuItem::action(t!("app-quit"), Quit),
+        ],
+        false => vec![
+            MenuItem::action(t!("app-refresh"), Refresh),
+            MenuItem::separator(),
+            MenuItem::action(t!("app-quit"), Quit),
+        ],
+    };
+    let mut menus = vec![Menu {
+        name: "Teto".into(),
+        disabled: false,
+        items: app,
+    }];
+    if cfg!(target_os = "macos") {
+        menus.push(Menu {
+            name: t!("app-edit"),
+            disabled: false,
+            items: vec![
+                MenuItem::os_action(t!("common-cut"), Cut, OsAction::Cut),
+                MenuItem::os_action(t!("common-copy"), Copy, OsAction::Copy),
+                MenuItem::os_action(t!("common-paste"), Paste, OsAction::Paste),
+                MenuItem::os_action(t!("app-select-all"), SelectAll, OsAction::SelectAll),
+            ],
+        });
+        menus.push(Menu {
+            name: t!("app-window"),
+            disabled: false,
+            items: vec![
+                MenuItem::action(t!("app-close-window"), CloseWindow),
+                MenuItem::action(t!("app-minimize"), MinimizeWindow),
+                MenuItem::action(t!("app-zoom"), ZoomWindow),
+            ],
+        });
+    }
+    menus
+}
+
+/// Asks for another episode of what the session watches.
+fn skip_episode(cx: &mut App, way: Way) {
+    let together = Hub::global(cx).together.clone();
+    together.update(cx, |together, cx| together.skip(way, cx));
+}
+
+/// Applies `change` to the saved font size and redraws with it, keeping the cover tint the
+/// theme already wears so a shortcut does not undo the adaptive palette.
+fn change_font_size(
+    cx: &mut App,
+    change: impl FnOnce(&mut AppSettings, &mut Context<AppSettings>),
+) {
+    let settings = Hub::global(cx).settings.clone();
+    settings.update(cx, change);
+    let (tint, tint_secondary) = (cx.theme().tint, cx.theme().tint_secondary);
+    let (look, overrides) = {
+        let settings = settings.read(cx);
+        (
+            Look {
+                tint,
+                tint_secondary,
+                ..settings.look()
+            },
+            settings.theme_overrides(),
+        )
+    };
+    Theme::set(look, &overrides, cx);
+}
