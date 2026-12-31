@@ -1,6 +1,6 @@
 # Tracking sites: detecting anime watched in a browser
 
-A tracking site is a site the user adds in Settings → Accounts with the `+`
+A tracking site is a site the user adds in Settings → Anime tracking services with the `+`
 card: a name, an address, and a list of extraction rules. Nothing about any
 site is built in. Any number of sites can be added, edited, paused (the
 card's switch) and removed.
@@ -38,7 +38,7 @@ Code: `crates/teto/src/domain/site.rs` (rules, addresses, tests),
 No extension, script, proxy, certificate or debug mode: the browser is read
 from outside, through public interfaces of the desktop. Nothing looks at the
 desktop until one site is enabled. A scan runs on a thread of its own every
-5 seconds.
+5 seconds, unless you change it ([scan-settings.md](scan-settings.md)).
 
 A window belongs to a site when its address is on the site's domain (or a
 subdomain, and under the site's path if one was given). When no address can be
@@ -152,7 +152,7 @@ On a real site, in Chrome, Firefox and Opera GX: the length and the place read, 
 resume, a jump to the middle and the next episode, all from the player bar; in Chrome the previous episode from full
 screen too. The new episode had to be started in its page each time, since that site's do not start alone. Opera GX's bar
 refused to be written: the episode came in a new tab and the old one was closed.
-**Nothing of this was run on Linux.**
+The app was used on a Linux desktop, but **these trials were not made there**.
 
 ## Limits
 

@@ -3,7 +3,8 @@
 > The app works on Linux, but it was tried on few computers. If it does not open on yours,
 > that is worth a report.
 
-The app is one file, `teto-linux`, already compiled for 64-bit Intel and AMD
+The app is one file, `teto-linux`, on the
+[releases page](https://github.com/PasswordAlreadyUsed/Teto/releases), already compiled for 64-bit Intel and AMD
 computers with a system from 2019 or later (glibc 2.28: Debian 10, Ubuntu 20.04,
 Fedora 29). To compile it yourself, see [the end](#7-build-it-yourself).
 
@@ -49,7 +50,8 @@ tracking services → Media players** says which can be.
 the browser completely and open it again once**. The app asks your desktop to let browsers
 say what they show, and most look at that only when they start. To help if it does not work,
 start the app with `TETO_LOG=warn,state=debug,teto_core=debug ./teto-linux`
-and send `~/.local/share/teto/teto.log`: it holds no address and no title.
+and send `~/.local/share/teto/teto.log`. It can hold the titles of anime and the address of a
+server: read [Send a report](#6-send-a-report) first.
 
 **Jellyfin:**
 
@@ -90,16 +92,17 @@ look at the host's firewall first.
 
 | | |
 |---|---|
-| **Seen on Linux** | this version compiles, on Windows; the tests of an earlier one passed on Linux (x86_64, with no desktop) |
-| **Seen on Windows only** | the app itself; mpv detected and its setup; the tray; watching together between two copies on **one** computer, with fake Jellyfin servers |
-| **Never tried** | opening the app on Linux, on X11 or Wayland; the tray and the media players on Linux; watching together between two computers, over a VPN, with a real Jellyfin or with a media player; reading browsers on Linux; GNOME Keyring and KWallet; ARM |
+| **Seen on Linux** | the app, started and used on a desktop; the tests of an earlier version passed (x86_64) |
+| **Seen on Windows only** | the setup of mpv; watching together between copies on **one** computer, with fake Jellyfin servers |
+| **Not checked one by one** | X11 and Wayland apart; each browser and media player; the tray; GNOME Keyring and KWallet; watching together between two computers, over a VPN or with a real Jellyfin; ARM |
 
-On Wayland, a tracking site is seen only when the browser publishes its video as a
-media player. The reasons are in [build-linux.md](build-linux.md).
+On Wayland, a browser started before the app asked for accessibility is seen only when it publishes
+its video as a media player. The reasons are in [build-linux.md](build-linux.md).
 
 ## 6. Send a report
 
-To the person who gave you this project:
+Use **Report a problem** in **Settings → About**, or open an issue on
+[GitHub](https://github.com/PasswordAlreadyUsed/Teto/issues), with:
 
 - your distribution and version, X11 or Wayland (`echo $XDG_SESSION_TYPE`), your
   desktop and your graphics card;

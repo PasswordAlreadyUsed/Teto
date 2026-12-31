@@ -67,11 +67,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Changed
 
 - Give the app a new, sharper logo.
-- Strip the app down to its frontend, with demo data behind every screen.
-- Count an episode as watched after 5 minutes on a tracking site.
-- Remove the queue, lyrics, playlists, pins, shuffle, repeat and volume.
-- Remove the music settings and shortcuts that did nothing any more.
-- Remove the last music words and icons, and translate every text in 21 languages.
+- Count an episode as watched after 5 minutes on a tracking site that does not say how far it is.
 - Control web players through the system's media controls alone, and episodes by the page's address.
 - Offer only the original voices and those of the episode.
 - Date a planned anime when it is added, then again at its first episode.

@@ -61,10 +61,9 @@ impl std::fmt::Display for SecretError {
 
 impl std::error::Error for SecretError {}
 
-/// State of the platform's capabilities, shown at startup.
+/// What the code for this platform can do.
 ///
-/// These values describe the code actually present, not intentions: they will be updated at the
-/// same time as the features.
+/// These values describe the code actually present, not intentions.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Capabilities {
     pub os: &'static str,

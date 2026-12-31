@@ -49,7 +49,7 @@ windows-sys = { workspace = true, features = [
     "Win32_System_Threading",
 ] }
 
-# TLS by rustls with ring, checked against the system's certificates, as Teto does. The other
+# TLS by rustls with ring, checked against the system's certificates. The other
 # choice, native-tls, would ask for OpenSSL's development files.
 [target.'cfg(not(windows))'.dependencies]
 rustls.workspace = true

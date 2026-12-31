@@ -97,7 +97,7 @@ cargo run --locked --package teto-app $flags
 code; results **unverified**):
 
 ```powershell
-cargo test --locked -p teto $flags   # copied backend + its unit tests
+cargo test --locked -p teto $flags   # the tracker and its unit tests
 cargo test --locked -p state $flags  # incl. the mock-Jellyfin poll test in state::teto::tests
 cargo check --locked -p teto-app $flags  # needs GPUI_FXC_PATH (see above)
 ```

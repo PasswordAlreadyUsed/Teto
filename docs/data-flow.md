@@ -5,25 +5,26 @@ All Teto traffic passes through one entity, `state::Teto`
 rules live in `crates/state/src/detection.rs`; what each source reads, and how
 viewings of several sources live together, in `crates/state/src/sources.rs`). Views either call its methods
 (`save_jellyfin`, `secret`, `store_secret`, the `*_configured()` predicates,
-`now_watching()`, `history()`, `detection()`, `confirm()`, `correct()`,
+`now_watching()`, `history()`, `detection()`, `correct()`,
 `anime_search()`) or observe it and re-render. The `views -> teto` direct
 calls for *validation* and for the correction prompt's id parsing are the one
 bypass; they are listed at the end.
 
-## 0. Two sources, one path
+## 0. Three sources, one path
 
-Jellyfin (§1) and the tracking sites each produce a `Reading`.
+Jellyfin (§1), the tracking sites and the media players each produce a `Reading`.
 `resolve_reading` runs it through the recognizer and the saved corrections,
 and `Viewings::replace` files the result under its source, so an empty answer
 from one source never clears the other's. `spawn_poll_loop` serves Jellyfin;
 `restart_site_loop` serves the sites (one browser scan for all of them, only
 while at least one is enabled) and is started over whenever a site changes.
-See [tracking-sites.md](tracking-sites.md).
+See [tracking-sites.md](tracking-sites.md). `restart_player_loop` serves the media players
+([players.md](players.md)).
 
 ## 1. The Jellyfin poll (the recurring path)
 
-`Teto::new` starts two loops: `watch_bases` (the offline databases) and
-`spawn_poll_loop`. Their blocking work runs on `cx.background_executor()`, and
+`Teto::new` starts `watch_bases` (the offline databases), `spawn_poll_loop`, and the loops of the
+sites and the players. Their blocking work runs on `cx.background_executor()`, and
 each `Task` is stored in the entity, so a loop lives as long as it does.
 
 Each poll cycle:
@@ -35,7 +36,7 @@ Each poll cycle:
 2. **Poll off-thread.** `poll_once` moves the work to the background
    executor, locks the single shared `Arc<Mutex<JellyfinClient>>` (the client
    keeps its bounded item cache across cycles; a settings `revision` change
-   clears it), and calls the synchronous `poll_and_resolve`.
+   clears it), and calls `poll_reading`, then `Known::recognize`.
 3. **Jellyfin.** `teto_core::media::jellyfin::JellyfinClient::poll`
    (`crates/teto/src/media/jellyfin.rs`) does
    `GET /Sessions?activeWithinSeconds=90` with `ureq` (NativeTls; 10 s
@@ -53,9 +54,9 @@ Each poll cycle:
    `log::warn!`) and treated as "nothing playing".
 4. **Preference.** `preferred()` picks the first non-paused playback, else
    the first one. Paused sessions are kept (displayed), not counted as
-   active. There is **no progress-threshold gate and no expiry grace** in
-   this host: whatever `poll` returns is applied as-is (see
-   [gaps.md](gaps.md)).
+   active. Whatever `poll` returns is shown as it is, with **no expiry grace**
+   (see [gaps.md](gaps.md)). The thresholds only decide whether the episode counts
+   ([scan-settings.md](scan-settings.md)).
 5. **Resolution (only if both bases are loaded).**
    `teto_core::domain::recognition::resolve_episode(odb, relations, series,
    episode, PlaybackContext { season (episodes only), year, anilist_id,
@@ -63,18 +64,17 @@ Each poll cycle:
    ODB entry, the local episode after any `anime-relations` split-cour
    redirect, and hybrid MAL/AniList/AniDB ids. Without either base, the
    Jellyfin ids are retained as-is and the resolved fields stay `None`.
-6. **No cover here.** The poll asks no service for a cover: the per-site
-   lookups (§2a) bring AniList's, and `fill_posters` gives it to the
-   shelves of Home (§2). Asking at every poll would spend the few
+6. **No cover here.** The poll asks no service for a cover: `fill_posters` gives each
+   viewing the poster of the offline database, else the one the lookups (§2a) got from AniList. Asking at every poll would spend the few
    requests AniList allows a minute.
 7. **Apply.** Back on the entity thread, `apply_poll` checks the snapshot
    `revision` against the current one (stale-cycle results are dropped),
    then: `Some(now)` replaces `now` and is de-duplicated into `history`
-   (key: series + season + episode + user; newest first, capped at 50);
+   (key: source + series + season + episode + user; newest first, capped at 50);
    `None` clears `now` immediately. Every applied poll then calls
    `look_up_links` (§2a) before `cx.notify()`.
-8. **Sleep.** The loop waits `snapshot.settings.poll_interval()` (the
-   `poll_interval_secs` field clamped to 2–60 s, default 5) on the
+8. **Sleep.** The loop waits `snapshot.interval` (Jellyfin's "Check every" value from
+   `scan.json`, 2–60 s, default 5) on the
    background executor and repeats until the entity update fails (app exit).
 
 ### ODB / relations loading
@@ -110,8 +110,8 @@ Under it comes every anime of the local list with its poster
 
 ## 2a. The per-site link lookups (posters, ids, verdicts)
 
-After every applied poll (and after every confirm/correct), `Teto` calls
-`look_up_links`. For each listed detection it computes a `LinkTarget`
+After every applied poll (and after every correction), `Teto` calls
+`look_up_links`. For the shown detection it computes a `LinkTarget`
 (`state::detection`): the retained MAL/AniList ids, plus a Nautiljon target —
 a saved correction's slug or numeric id if there is one, else the resolved
 anime (titles, year, format) and the name the source gave. An anime the offline
@@ -126,10 +126,8 @@ quickest):
 
 1. **AniList** — `anilist::cover_url(id)` when an AniList id is retained,
    unauthenticated GraphQL; `None` otherwise.
-2. **MAL** — `mal::main_picture(id, client_id, token)` **only when a MAL
-   client id is stored** (`mal.client_id` in the vault); the stored access
-   token is sent additionally when present. No client id → poster `None`,
-   settled.
+2. **MAL** — the poster in the offline database's local copy (`mal_poster`), when a MAL id is
+   retained. MyAnimeList itself is not asked.
 3. **Nautiljon** — **only when a username and password are stored**:
    `nautiljon::find_page` for an anime (the site's quick search, then the page
    picked by `domain::page`, see
@@ -144,8 +142,7 @@ card's posters fill in site by site. A lookup that settled without a poster
 for a site that has something to look up is retried after 60 s
 (`Pages::wants_lookup` / `RETRY_AFTER`), except Nautiljon once it answered, even
 that it has no such page; a lookup already running for a target
-is never duplicated. Errors are logged (`teto: … poster lookup failed`) and
-settle to "no poster": the card then draws that site's mark
+is never duplicated. Errors of Nautiljon and of the offline database are logged, AniList's are not; all settle to "no poster": the card then draws that site's mark
 (`icons/{mal,anilist,nautiljon}.svg`) in the poster's place. Nothing is
 derived beyond what an id or a verified fiche says. The page addresses come
 from `Detection::page(Site)` (built with `teto_core::domain::links`): a poster,
@@ -182,7 +179,7 @@ other sites the user turned on, looked up by `state::elsewhere`
   resolved title replaced, local episode and AniList cover cleared), bumps
   `revision` so a poll already in flight is dropped as stale, and re-runs the
   link lookups for the new targets.
-- **Reuse**: `poll_and_resolve` applies `corrected` to every fresh guess
+- **Reuse**: `resolve_reading` applies `corrected` to every fresh guess
   before any poster fetch. `DetectionCases::correction_for` picks, among cases judged wrong for
   the same normalized series, kind and season, the exact episode's correction
   if there is one, else the most recently labelled one; cases confirmed as
@@ -200,7 +197,7 @@ All in `crates/views/src/screens/settings/accounts.rs` (methods on
 | Validate MAL | `Teto::mal_validation()` run off the UI thread: `mal::validate_with_token` with the stored token; on HTTP 401 it refreshes once with `mal.refresh_token`, stores the new set and retries → toast with the account name |
 | Validate AniList | reads `anilist.token` → background `anilist::validate(token)` (GraphQL `Viewer`) → toast |
 | "Restore Nautiljon" | reads username/password/cookies → background `nautiljon::restore_or_login` → stores the refreshed cookie jar back to the vault → toast |
-| Sign in (MAL, AniList prompts) | `sign_in_from_prompt` stores the typed fields, then `Teto::sign_in(TetoOAuth)`: binds `127.0.0.1:42429` (`services::oauth`), opens the authorize URL, waits up to 10 min for `?code=…` with a matching `state`, calls `exchange_code`, stores the tokens and posts the outcome as a toast. The card shows **Cancel** meanwhile (`Teto::signing_in`/`cancel_sign_in`); Disconnect is only offered on a signed-in card |
+| Sign in (MAL, AniList prompts) | `sign_in_from_prompt` stores the typed fields, then `Teto::sign_in(Service)`: binds `127.0.0.1:42429` (`services::oauth`), opens the authorize URL, waits up to 10 min for `?code=…` with a matching `state`, calls `exchange_code`, stores the tokens and posts the outcome as a toast. The card shows **Cancel** meanwhile (`Teto::signing_in`/`cancel_sign_in`); Disconnect is only offered on a signed-in card |
 | Disconnect (card hover button) | `disconnect_teto_service`: Jellyfin → `save_jellyfin(enabled=false, Some(""))` (disables + forgets key); MAL/AniList/Nautiljon → `store_secret(key, "")` for every key of that service (incl. MAL refresh/expiry keys and the Nautiljon cookie jar) |
 | Correct a detection (Home prompt) | `Teto::correct(now, expected)` → case saved with verdict `mauvaise` and the typed/chosen ids; applied at once and to later detections (§2b) |
 

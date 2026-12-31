@@ -6,7 +6,7 @@ than each service.
 
 ## Automatic or manual
 
-**Settings → Accounts → Keep my lists in sync** has two modes.
+**Settings → Anime tracking services → Keep my lists in sync** has two modes.
 
 | | Automatic (default) | Manual |
 |---|---|---|
@@ -45,7 +45,7 @@ The button at the top left of the window (two turning arrows) always works. It
 turns while a sync runs, and a message names the service being read. The message at
 the end says how many anime changed; its "Details" button opens the report, which
 the buttons on the services' cards open too. The page itself still reloads from its
-keyboard shortcut and the menu.
+keyboard shortcut and, on macOS, from the menu.
 
 Only services whose switch is on are sent anything ([upload.md](upload.md)).
 
@@ -129,7 +129,7 @@ seen than there are) is dropped, not the anime.
 The rules, the paging, and the database are covered by tests without network.
 The AniList query was run against the real service on a public profile (453
 anime read, none refused). The MyAnimeList request and any sync with a real
-account have **not** been run: the answer format comes from its public
+MyAnimeList or AniList account have **not** been run: the answer format comes from its public
 documentation. The automatic mode was tested with fake services and a fake clock:
 when it reads, what it sends, that it sends it once, and every case above where it
 must not start.

@@ -61,15 +61,13 @@ of a distribution do.
 
 ## On Linux
 
-Rust comes from `rust-toolchain.toml`. Besides it:
+Rust comes from `rust-toolchain.toml`. Besides it, a C compiler and `pkg-config` (SQLite and ring
+are compiled), and the development files of fontconfig, FreeType, libxkbcommon and its X11 part,
+libxcb and libwayland. The [README](../README.md#build) has the command that installs them on
+Debian, Fedora, Arch and openSUSE.
 
-| To build | Debian and Ubuntu names |
-|---|---|
-| A C compiler and `pkg-config` (SQLite and ring are compiled) | `build-essential pkg-config` |
-| Fonts | `libfontconfig-dev libfreetype-dev` |
-| Windows and keyboard | `libxkbcommon-dev libxkbcommon-x11-dev libxcb1-dev libwayland-dev` |
-
-These names were not tried. OpenSSL is not needed.
+These package names come from the distributions and from the projects made with GPUI: **no build was
+made with them yet**. OpenSSL is not needed.
 
 ```sh
 cargo build --release --locked --package teto-app
@@ -78,8 +76,7 @@ cargo test --workspace
 
 This program links to the libraries of your system, and may not start on an older one.
 `assets/linux/` has the icons and `teto.desktop`, which finds the program
-under that name in `PATH`. On X11 the window carries the icon itself, as Teto's
-does; on Wayland the desktop takes it from that file.
+under that name in `PATH`. On X11 the window carries the icon itself; on Wayland the desktop takes it from that file.
 
 ## What it needs to run
 

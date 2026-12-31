@@ -6,7 +6,7 @@
 
 **An anime tracker for your desktop. Press play, it does the rest.**
 
-[Features](#features) · [Build](#build) · [Documentation](docs/README.md) · [Credits](#credits)
+[Features](#features) · [Download](#download) · [Build](#build) · [Documentation](docs/README.md) · [Credits](#credits)
 
 </div>
 
@@ -42,6 +42,14 @@ and keeps your list up to date, here and on the services you use. It is a native
 - **Watch together**: an encrypted session where play, pause and jumps are shared with friends.
 - **More**: voice actors, studios, genres, Discord status, themes, 21 languages.
 
+## Download
+
+From the [releases](https://github.com/PasswordAlreadyUsed/Teto/releases), one file and nothing to install:
+
+- **Windows**: `Teto.exe`.
+- **Linux**: `teto-linux`, for the 64-bit Intel and AMD computers of most distributions since 2019.
+  [How to start it](docs/try-on-linux.md).
+
 ## Build
 
 On **Windows**, the [tools it needs](docs/build-windows.md) are Rust, the
@@ -51,9 +59,24 @@ Windows SDK and MinGW. Then:
 powershell -ExecutionPolicy Bypass -File .\build.ps1 -Release
 ```
 
-It runs on **Linux** too: see [how to build it](docs/build-linux.md).
+On **Linux**, install [Rust](https://rustup.rs), then the libraries, whose names depend on the distribution:
 
-To start, open **Settings → Accounts** and connect what you use, or just play an episode in a
+| | |
+|---|---|
+| Debian, Ubuntu, Mint | `sudo apt install build-essential pkg-config libfontconfig-dev libfreetype-dev libxkbcommon-dev libxkbcommon-x11-dev libxcb1-dev libwayland-dev` |
+| Fedora | `sudo dnf install gcc gcc-c++ pkgconf-pkg-config fontconfig-devel freetype-devel libxkbcommon-devel libxkbcommon-x11-devel libxcb-devel wayland-devel` |
+| Arch, Manjaro | `sudo pacman -S --needed base-devel fontconfig freetype2 libxkbcommon libxkbcommon-x11 libxcb wayland` |
+| openSUSE | `sudo zypper install gcc gcc-c++ pkgconf-pkg-config fontconfig-devel freetype2-devel libxkbcommon-devel libxkbcommon-x11-devel libxcb-devel wayland-devel` |
+
+The command is then the same everywhere, and leaves the program in `target/release/teto`:
+
+```sh
+cargo build --release --locked --package teto-app
+```
+
+More in [build-linux.md](docs/build-linux.md), with what the app needs to run.
+
+To start, open **Settings → Anime tracking services** and connect what you use, or just play an episode in a
 media player. What is known to be missing is in [`docs/gaps.md`](docs/gaps.md).
 
 ## Credits

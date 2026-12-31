@@ -14,7 +14,7 @@ path = "src/main.rs"
 profiler = ["gpui/profiler"]
 # patch running debug builds from `dx serve --hot-patch`
 hot-reload = ["gpui/hot-reload"]
-# compile the Metal shaders at launch, so a build needs no Xcode, as the Nix package on macOS does
+# compile the Metal shaders at launch, so a build on macOS needs no Xcode
 runtime-shaders = ["gpui_platform/runtime_shaders"]
 
 [dependencies]

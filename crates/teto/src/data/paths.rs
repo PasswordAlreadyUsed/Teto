@@ -7,7 +7,7 @@
 //!
 //! ```text
 //! Teto\
-//! ├── config\      JSON configuration and encrypted secrets (DPAPI)
+//! ├── config\      JSON configuration and encrypted secrets
 //! ├── cache\       regenerable data (ODB, relations)
 //! ├── logs\        logs
 //! ├── sessions\    cookies and session state of the services
@@ -36,7 +36,7 @@ pub struct AppPaths {
 impl AppPaths {
     /// Builds the paths from explicit roots.
     ///
-    /// Used by the tests and, later, by a possible "portable data" mode (`--data-dir`).
+    /// Used by the tests.
     pub fn from_roots(roots: PlatformDirs) -> Self {
         Self::from_roots_named(roots, APP_DIR_NAME)
     }
@@ -57,7 +57,7 @@ impl AppPaths {
         self.roots.data_root.join(&self.app_dir_name)
     }
 
-    /// Application configuration (files to come).
+    /// Application configuration.
     pub fn config_dir(&self) -> PathBuf {
         self.roots
             .config_root
@@ -65,7 +65,7 @@ impl AppPaths {
             .join("config")
     }
 
-    /// Journaux.
+    /// Logs.
     pub fn logs_dir(&self) -> PathBuf {
         self.data_dir().join("logs")
     }

@@ -1,7 +1,6 @@
-//! The column of cards in the top left corner: the
-//! update on offer. Every card is drawn like a toast, only larger. It drops in on a spring,
-//! grows and shrinks to fit what it says, and fades away once closed. Every card can be closed
-//! and told never to show again.
+//! The column of cards in the top left corner: the update on offer. Every card is drawn like a
+//! toast, only larger. It drops in on a spring, grows and shrinks to fit what it says, and fades
+//! away once closed. Every card can be closed.
 
 use gpui::accesskit::Role;
 use gpui::prelude::*;
@@ -41,7 +40,7 @@ pub(crate) struct AppNotice {
     updates: Entity<Updates>,
 }
 
-/// One card's content. The layout is shared, so every card closes and silences the same way.
+/// One card's content. The layout is shared, so every card closes the same way.
 struct Card {
     id: &'static str,
     mark: Mark,

@@ -1,6 +1,6 @@
 # The Offline service: the local watchlist
 
-"My list" (sidebar, or the Offline card in Settings → Accounts) is an anime
+"My list" (sidebar, or the Offline card in Settings → Anime tracking services) is an anime
 list kept on this computer. It needs no account and no network.
 
 ## What it holds
@@ -22,7 +22,7 @@ anime was last watched, and the episodes the Recents page shows
 ## How it moves
 
 - **By hand**: add ([below](#adding-an-anime)), edit, remove
-  ([below](#removing-an-anime)), or "One more episode seen" in a row's menu.
+  ([below](#removing-an-anime)), or "Mark one more episode as seen" in a row's menu.
 - **By watching**: while the card's switch is on (it is by default), an episode
   that *counts as watched* ([scan-settings.md](scan-settings.md)) moves its
   anime forward, or adds it. Only an anime the recognizer named (a MAL or
@@ -105,7 +105,7 @@ each entry with the fields above, the ids grouped under
 
 **SQLite** — a database whose table `entries` has the same columns as the CSV
 (without `format_version`, which is `PRAGMA user_version`). Its other tables,
-`removed`, `uploads`, `removals`, `sent`, `scores`, `viewings` and `recents`, are empty in an
+`removed`, `uploads`, `removals`, `sent`, `scores`, `services`, `turns`, `viewings` and `recents`, are empty in an
 export.
 
 **XML** — the format of MyAnimeList's own export, which MyAnimeList and most other sites

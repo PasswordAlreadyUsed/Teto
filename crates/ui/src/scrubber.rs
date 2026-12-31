@@ -216,7 +216,7 @@ impl Scrubber {
         self
     }
 
-    /// Names the slider for screen readers after what it sets, such as the volume.
+    /// Names the slider for screen readers after what it sets, such as the transparency.
     pub fn name(mut self, name: impl Into<SharedString>) -> Self {
         self.name = Some(name.into());
         self

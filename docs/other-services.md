@@ -1,7 +1,7 @@
 # The other tracking services
 
 Beyond Jellyfin, MyAnimeList, AniList and Nautiljon, five more sites have a card in Settings →
-Services. All have a public API, through which Teto reads and writes their lists.
+Anime tracking services. All have a public API, through which Teto reads and writes their lists.
 
 | Site | Public API | What Teto does |
 |---|---|---|
@@ -46,8 +46,9 @@ turned off. What a service has no place for is never sent, and never compared:
 | Hikka | whole points | yes | yes | no | yes |
 | Bangumi | whole points | no | no | no | no |
 
-- **Without the date of an entry**, nothing says which side changed last: progress still goes up, and
-  another status or score is left as it is on both sides.
+- **Without the date of an entry**, nothing says which side changed last: progress still goes up. Another
+  status there is replaced only when you changed it here by hand or watched more episodes here. Two
+  different scores are left as they are, unless only one of them changed since the last comparison.
 - **Without "Rewatching"**, an anime being watched again stays completed there. A sync does not take
   that for the end of the rewatch.
 - **aniSearch** takes ten readings a minute, and a writing is followed by one: a long list goes slowly.
@@ -71,7 +72,8 @@ Every request of a service goes through one limiter, readings, writings and chec
 | Bangumi | 1 s | 40 | not said |
 | Shikimori | 0.7 s | 60 | 5 a second, 90 a minute |
 
-A refusal for too many requests stops them all for as long as the service says, else a minute. The
+A refusal for too many requests stops them all for as long as the service says, two
+minutes at most, or for one minute when it does not say. What waits to be sent waits the whole time. The
 list of an account read less than two minutes ago is not read again, by hand or not
 (`Watchlist::skipped`): the report says so. Signing out ends that wait.
 

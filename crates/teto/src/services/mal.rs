@@ -1,8 +1,7 @@
 //! MyAnimeList client. The only write is that of [`Writer`].
 //!
 //! The "API key" is the MAL Client ID, sent in the `X-MAL-CLIENT-ID` header, never in the URL,
-//! never logged. It is stored encrypted by the platform vault (DPAPI), under the key
-//! [`CLIENT_ID_SECRET`].
+//! never logged. It is stored encrypted by the platform vault, under the key [`CLIENT_ID_SECRET`].
 //!
 //! Blocking functions: to be called from the GPUI background executor.
 

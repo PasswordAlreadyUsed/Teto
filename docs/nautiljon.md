@@ -16,7 +16,7 @@ The [official way in](#the-official-way-in) is better for a first, large copy.
 
 ## What it does
 
-The switch on Nautiljon's card (Settings → Accounts) is **off by default** and
+The switch on Nautiljon's card (Settings → Anime tracking services) is **off by default** and
 asks before it turns on. It covers both reading and sending: while it is off,
 the site's list is not asked for anything.
 
@@ -169,7 +169,7 @@ A change to an anime that already waits is merged into its one row of the queue.
 |---|---|
 | Cloudflare challenge, `403`, `429`, another refusal, `5xx`, sent to sign in, unexpected page or answer, a result that differs from what was sent | **Paused** at once, kept in the database, one message, nothing asked until **Resume** |
 | Expired session | One new sign-in per launch, then paused |
-| No network, no answer | Tried again after 30 s, doubling to an hour, 8 times at most (being offline does not count). The pace above still applies |
+| No network, no answer | Tried again after 30 s, doubling to 15 minutes without a network and to an hour without an answer, 8 times at most (being offline does not count). The pace above still applies |
 | `204`, a newer change was made there | Read again later, never taken for a success |
 | Its page is not known, two lengths, planned in another list there | That anime waits for the user, the others go on |
 
@@ -249,7 +249,7 @@ readable only with the header `X-Ajax-Message`. `429` is "too many actions in a
 short time: try again in a minute". Cloudflare says `403` with
 `cf-mitigated: challenge`.
 
-## Changed since the old C++ Teto
+## What changed on the site since an earlier program
 
 - Adding went through `collection_gestion_add.php` then a `POST`; the page now
   has `collection_add.php`.

@@ -40,8 +40,8 @@ pub(crate) const ROUNDED: Pixels = px(4.);
 /// window to redraw and is worth doing in one batch.
 const CACHE_BYTES: usize = 16 * 1024 * 1024;
 const CACHE_ITEMS: usize = 256;
-/// The largest edge a cover is decoded at. It sits above a fullscreen cover on a 5K screen at
-/// 2x, so it only ever stops a local original of several thousand pixels from being kept whole.
+/// The largest edge a cover is decoded at. It only ever stops a local original of several thousand
+/// pixels from being kept whole.
 const MAX_SAMPLE_EDGE: u32 = 4096;
 /// The step decode edges are rounded up to. A power of two would decode up to four times
 /// the pixels drawn.
@@ -1394,8 +1394,8 @@ impl Artwork {
         self
     }
 
-    /// Keeps the whole image inside the square instead of cropping it to fill, for art whose
-    /// edges matter, as in the full-size cover view.
+    /// Keeps the whole image inside the square instead of cropping it to fill, for art whose edges
+    /// matter.
     pub fn contain(mut self) -> Self {
         self.fit = ObjectFit::Contain;
         self

@@ -42,7 +42,7 @@ pub(crate) struct EndClock {
     pub(crate) spoken: Option<SharedString>,
 }
 
-/// The progress and clocks a seek bar shows, with radio time left blank.
+/// The progress and clocks a seek bar shows, left blank for something live.
 #[derive(Default)]
 pub(crate) struct SeekTime {
     pub(crate) progress: f32,

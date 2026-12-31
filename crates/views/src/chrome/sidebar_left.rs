@@ -453,7 +453,7 @@ pub(crate) fn sidebar_width(settings: &AppSettings) -> Pixels {
     px(settings.sidebar_width()).clamp(MIN_WIDTH, MAX_WIDTH)
 }
 
-/// One pinned cover's glance plus the rail's padding and border.
+/// One card's glance plus the rail's padding and border.
 fn rail_width(window: &Window, cx: &App) -> Pixels {
     let glance = ui::Card::glance_size(window, cx);
     ui::snapped(

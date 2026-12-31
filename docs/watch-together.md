@@ -201,7 +201,7 @@ has its private half. The secret proves that a guest was given the link.
 - The link takes new people for **5 minutes**. Someone already accepted may
   come back with it within 3 minutes of a cut, without being asked about again,
   and under the name they were accepted with. Later, the host is asked again.
-- **New link** replaces the secret: the old link takes nobody new from then on, and those who
+- **Make a new link** replaces the secret: the old link takes nobody new from then on, and those who
   still ask to join with it are sent away. People already in stay in, and may come back with
   the link they have, within the same 3 minutes: the host still knows its secret for as long as
   someone let in with it is remembered, and lets in only the keys it accepted. Opening the link's
@@ -370,7 +370,7 @@ when the host does something or a button is pressed. A pause pressed in the app
 takes one or two seconds to reach the others, and one made in the player up to about
 five. One or two readings that fail change
 nothing. **The
-Jellyfin user must be set in Settings → Accounts** for Jellyfin to be used:
+Jellyfin user must be set in Settings → Anime tracking services** for Jellyfin to be used:
 without it, the app could not tell the user's own playback from someone else's on
 the same server. A session starts without Jellyfin while the media players are on.
 
@@ -471,10 +471,10 @@ with the time they are at (`ask`). The host's app then does one of two things:
 | The host chose | What happens |
 |---|---|
 | **Ask me** (default) | The host reads "Ann wants everyone to pause at 12:34" and accepts or refuses |
-| **Anyone** | It is done at once, and the host is told who did it |
+| **Do it for everyone** | It is done at once, and the host is told who did it |
 
 It can be changed at any time during the session, and what waits goes with it:
-turned to **Anyone**, the wishes on the host's screen are done at once, the last one
+turned to **Do it for everyone**, the wishes on the host's screen are done at once, the last one
 last; turned to **Ask me**, what was about to be done is asked.
 
 Once granted, the host's own playback is paused or resumed **and moved to that
@@ -524,7 +524,7 @@ when it also pauses.
 | **Man in the middle** | read, change, pose as the host | The host's key is in the link; every frame is authenticated and counted |
 | **Scanner or guesser** with no link | get in, learn what runs here | 256-bit secret, no answer without it, the same silence whatever is sent, open only during a session, to private addresses only unless the user opened it to the internet, and then to strangers only while the link is new. The port is always the same, so whoever scans for it learns that this app may be hosting, and nothing more |
 | **Someone who finds the link** | get in | The host accepts by hand, the link expires, can be replaced, and dies with the session. While waiting they learn only that a session exists |
-| **Malicious guest** | move everyone, crash, flood, pose as someone, stay | By default each wish waits for the host, and a yes cannot be turned to another wish. With "Anyone", a wish can only pause, resume or move, on the episode the host plays, at the pace of the limits, and the host sees whose it is and can take the right back or remove them; checked types; limits; the host's key cannot be faked with the link; a name is fixed once accepted, and numbered when taken; removal bans and replaces the link. A guest learns nothing about the others |
+| **Malicious guest** | move everyone, crash, flood, pose as someone, stay | By default each wish waits for the host, and a yes cannot be turned to another wish. With "Do it for everyone", a wish can only pause, resume or move, on the episode the host plays, at the pace of the limits, and the host sees whose it is and can take the right back or remove them; checked types; limits; the host's key cannot be faked with the link; a name is fixed once accepted, and numbered when taken; removal bans and replaces the link. A guest learns nothing about the others |
 | **Malicious host** | take over a guest's Jellyfin, read their library | A guest only obeys "this episode, this position, paused or not", on their own playback, when the episode is the same, and follows to the episode right beside it when they were watching with the host. No other command exists, and what is played is always looked up on the guest's own server. The host learns the guest's name (typed by them), address and standing, nothing of their Jellyfin |
 | **Malicious link** | make the app connect anywhere | Only private addresses, or a public one that the link announces and the dialog tells of; never one of the user's own network disguised as public; only after the user presses Join; 50 random-looking bytes are sent at most before the host has proven its key |
 | **Compromised relay or VPN node** | read, change, pose as the host | There is no relay in the app. Between the two ends, a VPN node or router is the eavesdropper and man in the middle above. It can cut, delay, and see who talks when |
@@ -561,14 +561,14 @@ address. The types that hold secrets print as a placeholder.
   the user's, shared, or paused. The app keeps to one player as long as it can.
 - **Someone who took over tells the host where they are**, by the wish. A host who
   says yes and comes to that very place follows them, and is then followed again.
-- **Three friends of bad faith can use up "Anyone" for the others**, whose wishes
+- **Three friends of bad faith can use up "Do it for everyone" for the others**, whose wishes
   then wait their turn until the host acts.
 - **A host who says yes and lies about it gets the guest back.** Whoever wished for
   everyone follows from the yes on, wherever the host went.
 - **A host can lead a guest from episode to episode**, one at a time and only while
   they follow. Each episode opened that way can end up marked as started or
   watched in their Jellyfin.
-- **"Anyone" trusts everyone who is in.** A guest who was let in can then pause
+- **"Do it for everyone" trusts everyone who is in.** A guest who was let in can then pause
   or move everyone's episode, back and forth, until the host changes the setting
   or removes them. That is what it is for, and why it is not the default.
 - **Being moved near the end can count as watched**, for Jellyfin or for the
@@ -717,6 +717,7 @@ program, a user's rules written over or removed, and waits without an end among 
 - A real Jellyfin and its players: whether each obeys the commands, how exact
   the position it reports is, and whether an API key without a user is enough to
   send them. The requests follow Jellyfin's source, as read in December 2026.
-- A session on Linux or macOS: the code has no part of its own for a system (`if-addrs` lists
-  the network cards).
+- A session on Linux or macOS. The app was used on a Linux desktop, but a session was not checked
+  there. The firewall rule (Windows) and the search for the router have code of their own for each
+  system.
 - A review by a security professional.

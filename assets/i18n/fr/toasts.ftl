@@ -75,7 +75,7 @@ toast-upload-troubled = { $count ->
 }
 toast-upload-stopped = { $name } n'a pas été envoyé
 toast-secrets-locked = Le trousseau du bureau ne s'est pas ouvert : les comptes enregistrés ne peuvent pas être lus. Déverrouillez-le, puis relancez Teto.
-toast-token-ends = Votre jeton d'accès { $name } expire bientôt. Créez-en un nouveau, puis collez-le dans Paramètres, onglet Services.
+toast-token-ends = Votre jeton d'accès { $name } expire bientôt. Créez-en un nouveau, puis collez-le dans Paramètres, sous Services.
 toast-upload-sign-in = Reconnectez-vous à { $name } pour continuer à envoyer ce que vous regardez
 toast-upload-paused = Les envois vers { $name } sont en pause
 toast-upload-accounts = Ouvrir les comptes

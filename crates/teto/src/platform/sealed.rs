@@ -2,8 +2,7 @@
 //!
 //! Each value is sealed with ChaCha20-Poly1305 in its own file, as DPAPI does under Windows. The
 //! master key comes from the host application, which keeps it in the desktop keyring (Secret
-//! Service, Keychain) and, failing that, in a file readable by its owner alone: the vault method of
-//! Teto.
+//! Service, Keychain) and, failing that, in a file readable by its owner alone.
 //!
 //! Until [`unlock`] has received the key, every operation fails with a clear message: a value is
 //! never written in plain text.

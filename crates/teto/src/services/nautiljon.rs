@@ -5,8 +5,8 @@
 //! The difference, the one that makes the login truly persistent rather than semi-persistent (~24
 //! h, lifetime of the session cookie in the old Teto), is:
 //!
-//! - the username **and the password** are stored in the DPAPI vault (keys [`USERNAME_SECRET`] /
-//!   [`PASSWORD_SECRET`]), never in clear text, never logged;
+//! - the username **and the password** are stored in the platform's vault (keys
+//!   [`USERNAME_SECRET`] / [`PASSWORD_SECRET`]), never in clear text, never logged;
 //! - the cookie jar is itself serialized to the vault ([`COOKIES_SECRET`]): at startup,
 //!   [`restore_or_login`] first replays the saved cookies;
 //! - if the cookie has expired, an **automatic re-login** with the credentials from the vault gets

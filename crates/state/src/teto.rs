@@ -1,15 +1,12 @@
-//! Anime detection from Jellyfin, resolved
-//! against the Anime Offline Database and anime-relations (the
-//! `teto` crate), surfaced to the UI as the now-watching anime and its session history.
+//! Anime detection from Jellyfin, the tracking sites and the media players, resolved against the
+//! Anime Offline Database and anime-relations (the `teto` crate), surfaced to the UI as the
+//! now-watching anime and its session history.
 //!
-//! The poll loop: each cycle snapshots the
-//! settings from this entity, polls Jellyfin on a background thread,
-//! resolves the retained playback, then applies the result here.
-//! The Accounts settings page wires the Jellyfin fields and
-//! the MAL/AniList/Nautiljon credentials through this entity:
-//! `save_jellyfin` for the server (settings to the JSON file, the
-//! API key to the DPAPI vault, never to that file) and
-//! `store_secret`/`secret` for each service credential.
+//! The poll loop: each cycle snapshots the settings from this entity, polls Jellyfin on a
+//! background thread, resolves the retained playback, then applies the result here. The Accounts
+//! settings page wires the Jellyfin fields and the MAL/AniList/Nautiljon credentials through this
+//! entity: `save_jellyfin` for the server (settings to the JSON file, the API key to the platform's
+//! vault, never to that file) and `store_secret`/`secret` for each service credential.
 //!
 //! All of that lives under Teto's own folders.
 
@@ -2500,8 +2497,8 @@ mod tests {
     use teto_core::data::detection_cases::VERDICT_RIGHT;
     use teto_core::domain::odb::OdbEntry;
 
-    /// Serves `sessions_body` for `/Sessions` and `item_body` otherwise,
-    /// until the deadline, like Teto's own Jellyfin tests.
+    /// Serves `sessions_body` for `/Sessions` and `item_body` otherwise, until the deadline, like
+    /// the Jellyfin tests of the `teto` crate.
     fn serve(
         listener: TcpListener,
         sessions_body: String,

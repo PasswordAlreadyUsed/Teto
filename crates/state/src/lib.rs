@@ -185,7 +185,7 @@ pub struct Hub {
     pub teto: Entity<Teto>,
     /// Where the anime of the list were left, to go on with them.
     pub resumes: Entity<Resumes>,
-    /// Watching together with friends, each on their own Jellyfin.
+    /// Watching together with friends, each on their own playback.
     pub together: Entity<Together>,
     /// The anime of that list with their posters, studios and tags, for the pages that browse it.
     pub catalog: Entity<Catalog>,

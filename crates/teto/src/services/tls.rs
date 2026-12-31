@@ -1,8 +1,8 @@
 //! TLS shared by the crate's HTTP clients, chosen according to the system.
 //!
 //! - Windows: Schannel, through `native-tls`. No library to install.
-//! - Linux, FreeBSD and macOS: rustls with `ring`, verified by the system certificate store, as in
-//!   Teto. `native-tls` would require the OpenSSL development files there.
+//! - Linux, FreeBSD and macOS: rustls with `ring`, verified by the system certificate store.
+//!   `native-tls` would require the OpenSSL development files there.
 
 use ureq::tls::TlsConfig;
 
@@ -55,7 +55,7 @@ mod imp {
     }
 
     // rustls prefers aws-lc-rs, which also resists a quantum computer, but requires CMake at
-    // compile time. ring is just as strong against today's threats, and it is Teto's choice.
+    // compile time. ring is just as strong against today's threats.
     #[expect(deprecated)]
     pub(super) fn system_roots() -> TlsConfig {
         let provider = Arc::new(rustls::crypto::ring::default_provider());

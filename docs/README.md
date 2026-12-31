@@ -21,6 +21,7 @@ This folder documents the tree **as it is now**.
 | [upload.md](upload.md) | Sending to MyAnimeList and AniList: when, what may be written, queue, limits, what was not verified |
 | [other-services.md](other-services.md) | aniSearch, Shikimori, Annict, Hikka and Bangumi: APIs, sign-in, limits |
 | [watch-together.md](watch-together.md) | Watching with friends: architecture, protocol, threat model, limits and remaining risks |
+| [nautiljon.md](nautiljon.md) | Nautiljon's list and pages, read and changed without an official API |
 | [settings.md](settings.md) | Settings tabs/pages, the Accounts drill-in, provider cards and connection prompts |
 | [discord.md](discord.md) | The Discord status: the application, what is sent and what never is, when |
 | [storage.md](storage.md) | Where settings, secrets, caches and logs live on disk |
@@ -29,7 +30,7 @@ This folder documents the tree **as it is now**.
 | [try-on-linux.md](try-on-linux.md) | Installing, trying the app and watching together on Linux, and sending a report |
 | [translations.md](translations.md) | The languages, how complete each is, and how to correct one |
 | [backend-seams.md](backend-seams.md) | Where extensions of the tracker plug in |
-| [gaps.md](gaps.md) | Known gaps and unfinished work, with the comparison to an earlier prototype |
+| [gaps.md](gaps.md) | What is missing, and what was not checked |
 
 ## Existing documents (linked, not repeated)
 

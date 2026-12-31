@@ -1,7 +1,7 @@
 //! File logging and error output.
 //!
-//! A single log, appended to, in `logs/teto.log`. No rotation: it will be added when the volume
-//! justifies it (see docs/DECISIONS.md).
+//! A single log, appended to, in `logs/teto.log`, without rotation. The app does not use it: its
+//! own log is in `crates/app/src/logging.rs`.
 //!
 //! No secret must be logged. The error messages of the services must be written accordingly.
 

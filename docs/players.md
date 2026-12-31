@@ -131,7 +131,7 @@ unless it has a year or the marks of a release: every window has a title.
 
 ### Your own rules for mpv
 
-Settings → Accounts → the media players takes as many rules as you like for mpv, none at first. They are
+Settings → Anime tracking services → Media players takes as many rules as you like for mpv, none at first. They are
 those of a [tracking site](tracking-sites.md#the-rules): a regular expression with a `title` group, and `season` and
 `episode` when the text gives them. Each reads either the title of the window or the whole path of the
 file, written with `/` on every system. They are tried in order, before the reading above, which

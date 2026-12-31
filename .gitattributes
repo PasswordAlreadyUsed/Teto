@@ -6,3 +6,6 @@
 *.car binary
 *.ttf binary
 *.zst binary
+
+# Translations are texts, not code: they stay out of the languages GitHub counts.
+*.ftl linguist-detectable=false

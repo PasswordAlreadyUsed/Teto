@@ -201,8 +201,8 @@ pub trait TableSource: 'static {
         populated
     }
 
-    /// Whether sorting by a field has a direction. A field that shuffles the rows says no, and the
-    /// Sort menu draws no arrow for it and a click only turns it on or off.
+    /// Whether sorting by a field has a direction. For a field that says no, the Sort menu draws no
+    /// arrow for it and a click only turns it on or off.
     fn directed(&self, _field: Self::Field) -> bool {
         true
     }

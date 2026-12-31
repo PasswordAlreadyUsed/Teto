@@ -3,8 +3,8 @@
 //! MyAnimeList and AniList connect through OAuth. Their list is read in full by a synchronization,
 //! and one entry at a time is written by `upload`, only if the user asked for it. `limit` keeps all
 //! these requests under the service's limit. Nautiljon, which has no API, connects through a web
-//! session (username and password in the DPAPI vault, cookies restored then automatic re-login if
-//! the session has expired: see the `nautiljon` module).
+//! session (username and password in the platform's vault, cookies restored then automatic re-login
+//! if the session has expired: see the `nautiljon` module).
 //!
 //! The recognition datasets are:
 //!

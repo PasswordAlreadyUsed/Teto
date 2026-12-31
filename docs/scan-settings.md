@@ -16,12 +16,12 @@ time of its own, both the percentage and that time are asked for.
 ## Where they are
 
 - **Settings → General → Detection** holds the global values.
-- **The sliders button on a source's card** (Settings → Accounts) opens that
+- **The sliders button on a source's card** (Settings → Anime tracking services) opens that
   source's own panel. Each row says "Global value" or "Own value"; stepping a
   value makes it the source's own, and the arrow beside it gives the global
   one back. For the time of a site it says "Default for sites" instead. The button is tinted while the source has values of its own.
 
-Only sources that *detect* have the button: Jellyfin and each tracking site.
+Only sources that *detect* have the button: Jellyfin, the media players and each tracking site.
 MyAnimeList, AniList and Nautiljon hold lists and detect nothing, so there is
 nothing to scan there.
 
@@ -48,14 +48,13 @@ readings (the computer was asleep). Once an episode counts, it keeps counting
 for the session. On a tracking site, time adds up while the browser makes sound
 (or the page says it plays); a silent page adds nothing.
 
-**Why "every" and not "either".** The earlier prototype counts an
-episode when *either* criterion is met. With 10 minutes, that marks a two-hour
-film as watched after ten minutes. Since what counts is meant to feed the
+**Why "every" and not "either".** Counting an episode when *either*
+criterion is met would, with 10 minutes, mark a two-hour film as watched after ten minutes. Since what counts is meant to feed the
 lists, the safer reading was chosen.
 
 Home shows the result as "Counts as watched". It moves the local list forward
-([watchlist.md](watchlist.md)), and is sent to the services you allowed
-([upload.md](upload.md)), none by default.
+([watchlist.md](watchlist.md)), and is sent to the accounts you connected,
+unless you turned that off ([upload.md](upload.md)). Nautiljon is off until you turn it on.
 
 ## What a poll costs
 
@@ -68,8 +67,8 @@ now optimized in development builds too (`Cargo.toml`).
 
 ## Files
 
-`<config>/teto/teto/config/scan.json`: `defaults`, `jellyfin` and
-`sites` (by site id); only what a source sets for itself is written. Values
+`<config>/teto/teto/config/scan.json`: `defaults`, `jellyfin`, `players`, `sites` (by site
+id) and `list_by_hand`, when episodes do not move the list by themselves; only what a source sets for itself is written. Values
 out of range are brought back into it when read. `jellyfin.json` keeps its
 three old fields, which are no longer read once `scan.json` exists; before
 that, any of them someone had changed becomes Jellyfin's own value.

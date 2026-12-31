@@ -101,7 +101,7 @@ $stubDir = Join-Path $targetDir 'combase-stub'
 $stubRs  = Join-Path $stubDir 'combase_stub.rs'
 $stubA   = Join-Path $stubDir 'libcombase_stub.a'
 
-# Compile the stub before setting the -l / link-arg flags (as in env.ps1).
+# Compile the stub before setting the -l / link-arg flags (as in scripts/cargo-env.ps1).
 $env:RUSTFLAGS = '-C linker=rust-lld -C link-self-contained=yes'
 if (-not (Test-Path -LiteralPath $stubA)) {
     New-Item -ItemType Directory -Force -Path $stubDir | Out-Null

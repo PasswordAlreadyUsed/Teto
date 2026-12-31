@@ -10,8 +10,7 @@ use crate::domain::title::normalize_title;
 
 /// Default similarity threshold for the first ODB match.
 ///
-/// The finer thresholds (season, fallback) will be set with the full pipeline; this value is the
-/// one used by Jellyfin detection.
+/// Used for the sources that only show anime: Jellyfin and the tracking sites.
 pub const DEFAULT_MIN_SIMILARITY: f64 = 0.42;
 
 /// Number of ODB entries examined to break a tie within a franchise.
@@ -26,7 +25,7 @@ const CANDIDATE_LIMIT: usize = 32;
 /// No title is hard-coded: only the metadata provided by the source (season, production year,
 /// AniList/AniDB identifiers and episode title) guides the selection.
 ///
-/// The current source is Jellyfin. Browser detection, later, will only read the window title, so
+/// Jellyfin gives most of these fields. A browser or a media player often gives a title alone, so
 /// all the fields stay optional and the resolution must work without any identifier (series title +
 /// episode title + season/year extracted from the title).
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
@@ -41,8 +40,8 @@ pub struct PlaybackContext<'a> {
     /// AniDB identifier provided by Jellyfin, if it concerns exactly the work read (film or
     /// season). An episode AniDB identifier is never used.
     pub anidb_id: Option<u32>,
-    /// Title of the episode read (Jellyfin episode name; later on, extracted from the window
-    /// title). Breaks ties between specials of the same franchise.
+    /// Title of the episode read (the name Jellyfin gives it). Breaks ties between specials of the
+    /// same franchise.
     pub episode_title: Option<&'a str>,
 }
 

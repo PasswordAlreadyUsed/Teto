@@ -24,7 +24,7 @@ The Providers page (`accounts_groups()` in `accounts.rs`) is one row, the anime 
 (below). Settings
 search matches slot titles/details (`slot_meta` in `mod.rs`); the Teto cards
 slot is searchable as `settings-accounts` /
-`settings-accounts-detail` ("Tracking services").
+`settings-accounts-detail` ("Anime tracking services").
 
 The General tab's **Detection** section (`detection_groups()` in `scan.rs`)
 holds the global scan values; see [scan-settings.md](scan-settings.md).
@@ -33,21 +33,21 @@ holds the global scan values; see [scan-settings.md](scan-settings.md).
 
 Route: `Destination::Settings(SettingsPage::Accounts)`. The page itself is
 just the cards (`accounts_page_groups()` → one untitled group,
-`Slot::TetoCards`), headed by the `profile()` card (the Jellyfin user, else `Teto`). Everything
+`Slot::TetoCards`), headed by the `profile()` card (the account's name, else "On this computer"). Everything
 interactive lives on the cards and their prompts, in
 `crates/views/src/screens/settings/accounts.rs`:
 
 - `accounts_link_row()` — the row on the Providers page that opens this page.
-  It ends with the four service marks (configured = full foreground,
-  unconfigured = faint) and carries an `aria_description` of what is watched
+  It ends with the four service marks (configured = full foreground, unconfigured = faint), and
+  those of the other services once signed in to, and carries an `aria_description` of what is watched
   now (`settings-teto-now`) or that nothing is detected yet
   (`settings-teto-nothing`).
 - `teto_service_cards()` — one `ProviderCard` per service (defined lower
   in `accounts.rs`), in a 1-column
-  (tight) or 2-column grid, order: Jellyfin, MyAnimeList, AniList, Nautiljon.
-  Clicking a card opens its prompt. Card state:
+  (tight) or 2-column grid, order: Jellyfin, the media players,
+  MyAnimeList, AniList, Nautiljon, Offline, the five other services, then the user's sites. Clicking a card opens its prompt. Card state:
   - *Signed out* (nothing stored): no status text, "Sign in" offer.
-  - *Signed in*: status text ("In use" + server URL for Jellyfin while
+  - *Signed in*: status text ("In use" for Jellyfin while
     `jellyfin_ready()`; "Signed in" for the other three), and the offer
     becomes a hover disconnect (log-out) button — `teto_disconnect_button`
     → `disconnect_teto_service`.
@@ -66,14 +66,13 @@ interactive lives on the cards and their prompts, in
     [nautiljon.md](nautiljon.md).
   - *Signing in* (MAL, AniList): while the browser is open the offer is
     **Cancel** (`teto_cancel_button`) and the card does not open its prompt.
-  - Icons: Jellyfin via `shared::marks::ProviderMark::of("jellyfin")`; MAL /
+  - Icons: Jellyfin via `shared::marks::ProviderMark::Jellyfin`; MAL /
     AniList / Nautiljon from `assets/icons/common/{mal,anilist,nautiljon}.svg`.
     The marks draw in their brand
     colour while connected — Jellyfin `#00a4dc` while it is the service in
     use, MAL `#2e51a2` and AniList `#02a9ff` while their card is `lit`
     (credentials stored), warming to the colour under the pointer otherwise.
-    Nautiljon's card passes `lit: false`, so its mark stays plain (foreground,
-    warming only on hover); the row that opens this page draws all four
+    Nautiljon's card is `lit` once connected too, in the theme's primary colour; the row that opens this page draws all four
     marks in the foreground when configured and faint when not
     (`accounts_link_row`).
 - `tracker_cards()` (`settings/trackers.rs`) — the cards of the other services, after Offline and
@@ -108,5 +107,5 @@ Both applications must register `http://localhost:42429/callback` as their
 redirect URL. A refused MyAnimeList token is renewed once by *Validate*, a sync
 and an upload. What the prompts do **not** do (host-side): no Jellyfin "test
 connection" button,
-and no detection-settings fields (poll interval / progress thresholds exist
-on `JellyfinSettings` but are not editable here). See [gaps.md](gaps.md).
+and no detection-settings fields: the sliders button of the card opens them
+([scan-settings.md](scan-settings.md)).

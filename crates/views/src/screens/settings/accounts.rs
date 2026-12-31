@@ -37,8 +37,8 @@ const CARD_HEIGHT: f32 = 1.25;
 const ACTIVE_EDGE: f32 = 0.55;
 /// How faint the mark of a provider with no account stands on its card.
 const FAINT_MARK: f32 = 0.45;
-/// How large a service's mark draws in the row that opens the streaming services page, and
-/// how faint it stands there while it has no account.
+/// How large a service's mark draws in the row that opens the anime tracking services page, and how
+/// faint it stands there while it has no account.
 const STRIP_MARK: Pixels = px(16.);
 const UNUSED_MARK: f32 = 0.3;
 /// How many services have a card of their own on the tracking services page, before the ones of
@@ -73,9 +73,8 @@ impl SettingsView {
         vec![Group::new("settings-group-library").rows([Slot::AccountsLink])]
     }
 
-    /// The anime tracking services page: just the service cards.
-    /// Connecting or editing a service happens in the prompt its
-    /// card opens, as a streaming provider's sign-in prompt did.
+    /// The anime tracking services page: just the service cards. Connecting or editing a service
+    /// happens in the prompt its card opens.
     pub(super) fn accounts_page_groups(&self, _cx: &App) -> Vec<Group> {
         vec![
             Group::untitled()
@@ -277,14 +276,11 @@ impl SettingsView {
 
     /// The service cards, then the user's own tracking sites and the card that adds one.
     ///
-    /// One card per Teto connection service, drawn like a streaming
-    /// provider's card was, with its two states: no connection, and
-    /// no status text, while it is signed out; "Signed in" once its
-    /// credentials are stored, or "In use" for Jellyfin while it
-    /// polls (no server address). The offer at the end is Sign in while signed out, and
-    /// the disconnect button on hover once signed in. Pressing a
-    /// card opens that service's connection prompt, as a provider
-    /// card opened its sign-in prompt.
+    /// One card per Teto connection service, with two states: no connection, and no status text,
+    /// while it is signed out; "Signed in" once its credentials are stored, or "In use" for
+    /// Jellyfin while it polls (no server address). The offer at the end is Sign in while signed
+    /// out, and the disconnect button on hover once signed in. Pressing a card opens that service's
+    /// connection prompt.
     pub(super) fn teto_service_cards(&self, window: &Window, cx: &mut Context<Self>) -> AnyElement {
         let theme = *cx.theme();
         let pending = self.teto.read(cx).signing_in();

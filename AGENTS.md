@@ -78,7 +78,7 @@ app -> views -> state -> teto (teto_core)
   and stops at the first page or answer it does not know. Never test it against the real site.
 - **OS-specific code sits behind one module per system.** The shared code asks a type
   (`platform::browsers::BrowserScanner`) and a `cfg` picks its implementation (`windows.rs`,
-  `linux.rs` for Linux and FreeBSD, `unsupported.rs`), as Teto does. A system that cannot do
+  `linux.rs` for Linux and FreeBSD, `unsupported.rs`). A system that cannot do
   something returns an error the UI puts in words; it never crashes or stays silent. TLS goes
   through `services::tls` and secrets through `platform::secret_store`, never a client's own choice.
 - **Try the app on a separate profile.** Start a debug build with
@@ -144,7 +144,7 @@ app -> views -> state -> teto (teto_core)
   above are the existing ones). GPUI's only HTTP client is the `app` shim
   (`crates/app/src/http.rs`): it answers plain HTTPS GETs (anime posters, through
   `teto`'s capped image download; Nautiljon through `teto`'s curl-based download because
-  of Cloudflare) and fails everything else, so other covers and avatars draw placeholders.
+  of Cloudflare) and fails everything else, so any other picture draws a placeholder.
   The `teto` crate's own clients (Jellyfin, ODB/relations downloads, MAL, AniList,
   Nautiljon) are the real network path, called off the UI thread from `state::Teto`.
 - **Never hardcode a color, radius or size.** Read them from `cx.theme()` and `theme.metrics`. A
@@ -167,7 +167,7 @@ app -> views -> state -> teto (teto_core)
   Anything that fetches belongs behind a `state` entity, not in a view.
   The Teto exception: its poll loop, base loads and poster/link lookups run on GPUI's
   `background_executor` via `cx.spawn` inside `state::Teto` (which merely holds an
-  `Io` it does not spawn on), because the copied crate's clients are blocking.
+  `Io` it does not spawn on), because the clients of the `teto` crate are blocking.
 - **Never drive a player from a view.** Go through `state::Teto` and `state::Together`.
 - **Animations glide on their own.** gpui keeps whatever an animation moves through layout off
   the pixel grid until it settles, text included, and lands it on the grid once it stops. Move
@@ -255,8 +255,9 @@ dependency, gpui or `Cargo.toml` needs a restart, `r` in the dx console.
 
 Clippy is clean, `--all-targets` included, and stays that way. Boxed callback fields get a
 module-local `type` alias rather than a `type_complexity` warning. Off Windows, `services/tls.rs`
-expects one deprecation, explained there. The one `#[allow]` is
-`reversed_empty_ranges` on the `clamp_range("abc", &(2..1))` test in `crates/ui/src/input/mod.rs`.
+expects one deprecation, explained there. The only `#[allow]` of a clippy lint are in tests:
+`reversed_empty_ranges` on the `clamp_range("abc", &(2..1))` test in `crates/ui/src/input/mod.rs`, and
+`too_many_arguments` on `poll_and_resolve` in `crates/state/src/teto.rs`.
 
 ## Patching gpui
 
@@ -317,6 +318,5 @@ nobody can see needs none.
 
 `CHANGELOG.md` follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Add to
 `## [Unreleased]` as features land, under `Added`, `Changed` or `Fixed`. Each entry is one line
-of about ten words at most saying what someone using Teto can now do, since the notes are posted
-to Discord. Leave out implementation details and any work no user can observe. Cutting a release is
-the `release` skill.
+of about ten words at most saying what someone using Teto can now do. Leave out implementation
+details and any work no user can observe.

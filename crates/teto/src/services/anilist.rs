@@ -2,7 +2,7 @@
 //!
 //! The "API key" is the AniList personal access token, sent in the `Authorization: Bearer …`
 //! header; never in the URL or the body of the request, and never logged. It is stored encrypted by
-//! the platform vault (DPAPI), under the key [`ACCESS_TOKEN_SECRET`].
+//! the platform vault, under the key [`ACCESS_TOKEN_SECRET`].
 //!
 //! Blocking functions: call them from the GPUI background executor.
 

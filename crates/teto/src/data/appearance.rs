@@ -1,17 +1,11 @@
-//! Appearance settings (Settings → Appearance page), ported from the Appearance section of Teto
-//! (`crates/state`: `[appearance]`, `[window]`, `[motion]` tables and theme files, plus
-//! `crates/views`: Appearance page).
+//! Appearance settings of this crate alone: a theme, icons, fonts and theme files. The app does not
+//! use them: its own are in `state::settings`.
 //!
 //! Persisted in `config\appearance.json`; user themes live in `config\themes\` (free files or
-//! family folders, as in Teto). The bundled themes are the JSON files of `assets\themes`, embedded
-//! as they are.
+//! family folders). The bundled themes are the JSON files of `assets\themes`, embedded as they are.
 //!
 //! Format of a theme file (version 1): `{ "name": "…", "author": "…", "version": 1, "theme": {
 //! …colors… } }` where `theme` only contains fields accepted by `ThemeOverrides::is_color`.
-//!
-//! Not taken over from Teto (documented in the iteration 40 report): `teto://theme/` install links,
-//! folder watching, the "Panels" page for rearranging bars, and the interface settings that do not
-//! exist here (page width, ambient, player bar, visualizer…).
 
 use std::fs;
 use std::io;
@@ -278,8 +272,8 @@ struct ThemeFile {
     theme: ThemeOverrides,
 }
 
-/// Parses a theme file (same checks as Teto: closed fields, version 1, valid colors, non-empty name
-/// and author). `id` and `family` are those the caller assigns to the variant.
+/// Parses a theme file (closed fields, version 1, valid colors, non-empty name and author). `id`
+/// and `family` are those the caller assigns to the variant.
 fn parse_theme(bytes: &[u8], id: &str, family: &str, bundled: bool) -> Option<ThemeVariant> {
     let bytes = bytes.strip_prefix(b"\xEF\xBB\xBF").unwrap_or(bytes);
     let value: serde_json::Value = serde_json::from_slice(bytes).ok()?;
@@ -414,7 +408,7 @@ pub fn load_user_themes(directory: &Path) -> Vec<ThemeVariant> {
 }
 
 /// Names a family after the words common to all its titles, and each variant after the rest of its
-/// own (port from Teto).
+/// own.
 fn name_family(family: &mut ThemeFamily) {
     let titles: Vec<Vec<String>> = family
         .variants

@@ -365,8 +365,8 @@ impl Button {
         self
     }
 
-    /// Announces the button as a toggle that is on or off, for one that flips a setting such as
-    /// shuffle. It changes nothing on screen.
+    /// Announces the button as a toggle that is on or off, for one that flips a setting. It changes
+    /// nothing on screen.
     pub fn toggled(mut self, toggled: bool) -> Self {
         self.toggled = Some(toggled);
         self

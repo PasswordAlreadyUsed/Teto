@@ -5,7 +5,7 @@ status, the score, the start and finish dates and the number of rewatches. Notes
 stay on this computer.
 
 **Each service has its switch**, "Send what I watch", on its card (Settings →
-Accounts). In [automatic mode](sync.md#automatic-or-manual), the default, it is on
+Anime tracking services). In [automatic mode](sync.md#automatic-or-manual), the default, it is on
 for a connected account until you turn it off, and off stays
 off. In manual mode it is off until you turn it on. Nautiljon's is off until you
 turn it on, in both modes.
@@ -164,16 +164,14 @@ restart, and that nothing leaves while the switch is off.
 Checked against public documentation: MyAnimeList's `PUT
 /anime/{id}/my_list_status`, and AniList's schema, read without an account.
 
-On the real site, one thing was tried, once: "One more episode
-seen" with the MyAnimeList switch on. The episode arrived.
+On the real site, one thing was tried, once: "Mark one more episode as seen" with the MyAnimeList switch on. The episode arrived.
 
-**Nothing else was checked on the real services.** In particular:
+**Nothing else was checked on the real MyAnimeList and AniList.** In particular:
 
 - No anime was removed from an account by the app. The requests come from MyAnimeList's and
   AniList's public documentation, and were only made to a fake service.
 - MyAnimeList's documentation does not name `start_date` and `finish_date` among
-  the fields that can be written. Other applications send them, the older Teto
-  included. If the answer does not speak of them, no error is shown.
+  the fields that can be written. Other applications send them. If the answer does not speak of them, no error is shown.
 - Whether AniList changes a date by itself when an entry is completed again. The
   answer is compared to what was expected, so it would be reported.
 - What AniList keeps of a score out of a hundred on an account that shows stars or
@@ -185,7 +183,7 @@ seen" with the MyAnimeList switch on. The episode arrived.
 2. Choose **Manual** under the cards before you connect, then turn the switch on for
    **one** service. Nothing is sent.
 3. In My list, choose an anime you are watching whose entry there is behind or
-   equal, and choose "One more episode seen".
+   equal, and choose "Mark one more episode as seen".
 4. The card says "1 anime to send", then "Sends what you watch". Look at the
    entry on the service's site: the episode moved, and nothing else did.
 5. Try a last episode, then a score, then a rewatch, the same way. Only then use

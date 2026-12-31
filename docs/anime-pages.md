@@ -11,7 +11,7 @@ actors** panel goes with them.
 | Titles, episodes, scores, dates | the local list | none |
 | Posters | the address the Anime Offline Database gives; the picture itself from the site that holds it, mostly MyAnimeList's image server | one download per picture drawn |
 | Studios and genres | the Anime Offline Database's copy on this computer | none |
-| Voice actors | AniList's public data (`services::anilist::voice_actors`), in every language at once | up to 4 requests per anime, only while the panel is open, once per anime and per launch |
+| Voice actors | AniList and Anime News Network, both public (`services::voices::cast_of`), in every language at once | only while the panel is open: up to 4 requests to AniList per anime, and Anime News Network as described [below](#where-the-voices-come-from) |
 | The language of the episode | what is watched: its audio track, else its name or its page (below) | none |
 
 **AniDB is never asked anything**, so it cannot ban anyone. It bans applications
@@ -120,7 +120,7 @@ vowels or the order of their words ("Yūko Ōtani", "Ootani Yuuko"). Without Ani
 AniList's voices are shown; without AniList nothing says which language is the original one, so the panel offers to try again.
 
 **Anime News Network** ([its API](https://www.animenewsnetwork.com/encyclopedia/api.php)) asks to be named with a
-link to the page of the anime: the button under the names. It also asks for one request a second at
+link to the page of the anime: the button above the names. It also asks for one request a second at
 most, and for answers to be kept a week. Nothing of the user is sent: the number or the names of the anime alone.
 About 60 % of the series since 2010 have their number in the offline database. For the others, up to twenty
 of their names in Latin letters, with and without their subtitle, are searched in one request, and an answer is taken only when one
@@ -150,7 +150,7 @@ first one after what was seen, here or on a service. Nothing after the last one,
 
 | Watched on | What the button does | It is there when |
 |---|---|---|
-| A tracking site | opens the page in the browser it was in: the address with the number of the episode. Once you press play in the page, the media controls take it to where it was left, for 5 minutes | the address says where the number is; whether the site has the next episode is not known |
+| A tracking site | opens the page in the browser it was in on Windows, in the default one elsewhere: the address with the number of the episode. Once you press play in the page, the media controls take it to where it was left, for 5 minutes | the address says where the number is; whether the site has the next episode is not known |
 | Jellyfin | plays on the device it was on, or opens the item on the server's own page when that device is off | the server answers and has the episode |
 | A file in a player | starts that player on the file, or on the file of the next episode in the same folder; mpv, VLC, MPC and PotPlayer are told where to start | the file and the program are there |
 | An address in a player | the same with the address, when the player says it (mpv, VLC and MPC, through their own interface) | the program is there, and the address says the number for another episode |
@@ -159,7 +159,7 @@ An episode is noted once it played for 15 seconds, and how far it is, every minu
 What can be opened is looked for again every minute, off the UI thread. An application of the Windows Store and Kodi cannot
 be started with a video. **Pages, files and addresses are private, and an address may hold a key**: they are kept in the vault
 (`data::resume`, encrypted), never logged, and never shared in a session. Removing an anime from the
-list forgets where it was left. Tried on a stand-in for Jellyfin only.
+list forgets where it was left. The Jellyfin part was only tried on a stand-in server.
 
 ## When an anime was last watched
 
@@ -169,7 +169,7 @@ for a score, a status or a note. An entry from before that table has its end dat
 or else its last change, which may be later than the last episode.
 
 `recents`, beside it, holds the episodes themselves: a row each time the progress grows, whoever
-made it grow, with the first and the last episode it covers. An anime added as already finished
+made it grow, with the first and the last episode it covers. An anime added with an end date
 writes none. Lowering the progress takes back the rows above it, unless the anime is being watched
 again, and removing the anime removes its rows. The page shows the latest 1,000. A list from
 before that table starts with the last episode `viewings` knows of each anime.

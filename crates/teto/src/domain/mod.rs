@@ -1,9 +1,6 @@
 //! Models and business rules independent of the interface and the system.
 //!
-//! This module knows neither GPUI, nor Win32, nor HTTP. It progressively contains: titles and
-//! resolution, seasons and absolute or relative numbering, anti-regression rules, viewing sessions.
-//!
-//! Already implemented:
+//! This module knows neither GPUI, nor Win32, nor HTTP. It contains, among others:
 //!
 //! - `progress`: anti-regression rule (never move a list backwards);
 //! - `title`: normalization and similarity of titles, ported from the old Teto and covered by

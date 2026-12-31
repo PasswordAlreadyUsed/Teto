@@ -113,7 +113,6 @@ enum Focus {
 
 pub struct Root {
     title_bar: Entity<TitleBar>,
-    /// The question before a linked theme is installed.
     /// The quick search.
     powerbar: Entity<Powerbar>,
     dialogs: Dialogs,
@@ -373,8 +372,8 @@ impl Root {
         router::open_settings(cx);
     }
 
-    /// Drops what the current page shows and fetches it again from its provider, so the page
-    /// sits in its loading state until the new data lands. Ctrl/Cmd+R, the menu and the
+    /// Drops what the current page shows and reads it again from the list on this computer, so the
+    /// page sits in its loading state until the new data lands. Ctrl/Cmd+R, the menu and the
     /// title-bar button all land here while a window is open, and pages with nothing to reload
     /// ignore it. A page still loading ignores it too, so a held key or repeated presses cannot
     /// keep restarting the load. The title-bar button turns until the page has its data.
@@ -410,7 +409,7 @@ impl Root {
         })
     }
 
-    /// Drops what `destination` shows and asks its provider for it again, past the caches.
+    /// Drops what `destination` shows and reads it again.
     fn reload_page(&mut self, destination: Destination, cx: &mut Context<Self>) {
         match destination {
             Destination::Home

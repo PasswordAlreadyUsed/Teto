@@ -12,7 +12,7 @@ pub fn version() -> &'static str {
     env!("CARGO_PKG_VERSION")
 }
 
-/// One newer release on offer, as the About page card shows it.
+/// One newer release on offer, as the card over the window shows it.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Release {
     pub version: String,
